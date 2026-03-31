@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quer ser meu Valentine?</title>
+    <style>
+        /* Define a cor de fundo, fonte e centraliza tudo na tela */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffb6c1; /* Fundo rosa */
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            overflow: hidden; /* Evita que crie barras de rolagem quando o botão fugir */
+        }
+        
+        .container {
+            text-align: center;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 2.5rem;
+        }
+
+        img {
+            width: 250px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            font-size: 20px;
+            font-weight: bold;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: white;
+            transition: transform 0.1s;
+        }
+
+        #btn-yes {
+            background-color: #4CAF50; /* Verde */
+        }
+
+        #btn-no {
+            background-color: #f44336; /* Vermelho */
+            position: absolute; /* Necessário para que ele possa flutuar pela tela */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-container">
+        <h1>Quer namorar Comigo? 💖</h1>
+        <img src="https://c.tenor.com/sIf1VJDSfSkAAAAd/tenor.gif">
+        
+        <div class="buttons">
+            <button id="btn-yes">Sim</button>
+            <button id="btn-no">Não</button>
+        </div>
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('btn-no');
+        const btnYes = document.getElementById('btn-yes');
+        const container = document.getElementById('main-container');
+
+        // Lógica para fazer o botão "No" fugir do mouse
+        btnNo.addEventListener('mouseover', () => {
+            // Calcula uma nova posição aleatória baseada no tamanho da janela
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+            
+            // Transforma o botão em posição fixa para ele viajar pela tela toda
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = `${x}px`;
+            btnNo.style.top = `${y}px`;
+        });
+
+        // Lógica para quando a pessoa finalmente clicar em "Yes"
+        btnYes.addEventListener('click', () => {
+            container.innerHTML = `
+                <h1>Sabia que ia aceitar! 🎉</h1>
+                <img src="https://37.media.tumblr.com/68fe8700e7e30e11f86be7d396da22b1/tumblr_n50ha2RYnm1qikmd9o1_500.gif" alt="Gatinho feliz">
+                <h3 style="color: #d81b60;">Me fez o cara mais feliz!</h3>
+            `;
+        });
+    </script>
+
+</body>
+</html>
